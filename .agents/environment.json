@@ -1,0 +1,9 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; PY=$(python3 -c 'import sys; print(sys.executable)'); if command -v uv >/dev/null 2>&1; then uv pip install --python \"$PY\" -r pyproject.toml 'numpy>=2.5.3,<2.6'; else \"$PY\" -m pip install --no-input -r requirements.txt 'numpy>=2.5.3,<2.6'; fi; command -v pyenv >/dev/null 2>&1 && pyenv rehash || true",
+  "terminals": [
+    {
+      "name": "Flask App",
+      "command": "python3 main.py"
+    }
+  ]
+}
